@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>活動二｜民族政策分類</title>
+<style>
+:root{--bg:#f7f7fb;--card:#ffffff;--ink:#111827;--muted:#6b7280;--ok:#16a34a;--bad:#dc2626;--accent:#2563eb;}
+*{box-sizing:border-box;}
+html,body{height:100%;}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans TC","Microsoft JhengHei",Arial,sans-serif;background:var(--bg);color:var(--ink);}
+header{padding:18px 18px 10px;display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;}
+h1{font-size:32px;line-height:1.15;margin:0;}
+.sub{font-size:18px;color:var(--muted);margin-top:6px;}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:10px 12px;border-radius:999px;background:#eef2ff;color:#1e3a8a;font-weight:700;font-size:16px;}
+main{padding:12px 18px 22px;max-width:1200px;margin:0 auto;}
+.panel{background:var(--card);border-radius:18px;box-shadow:0 10px 24px rgba(0,0,0,.07);padding:16px;margin:12px 0;}
+.row{display:flex;gap:14px;flex-wrap:wrap;}
+.col{flex:1 1 320px;min-width:280px;}
+hr{border:none;border-top:1px solid #e5e7eb;margin:14px 0;}
+.btn{appearance:none;border:none;border-radius:14px;padding:12px 14px;font-size:18px;font-weight:800;background:var(--accent);color:#fff;cursor:pointer;}
+.btn:active{transform:translateY(1px);}
+.btn.secondary{background:#111827;}
+.btn.ghost{background:#e5e7eb;color:#111827;}
+.small{font-size:16px;color:var(--muted);}
+.kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;background:#111827;color:#fff;border-radius:8px;padding:2px 6px;font-size:14px;}
+.grid{display:grid;gap:14px;}
+@media (min-width: 980px){ .grid.cols3{grid-template-columns: 1fr 1fr 1fr;} }
+@media (min-width: 980px){ .grid.cols2{grid-template-columns: 1fr 1fr;} }
+.dropzone{border:2px dashed #c7d2fe;background:#f3f4ff;border-radius:16px;padding:12px;min-height:170px;}
+.dropzone h3{margin:0 0 8px;font-size:22px;}
+.zonehint{color:var(--muted);font-size:16px;margin:0 0 8px;}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:12px 12px;font-size:20px;font-weight:700;cursor:grab;user-select:none;touch-action:none;}
+.card:active{cursor:grabbing;}
+.card.ok{border-color:rgba(22,163,74,.35);background:rgba(22,163,74,.06);}
+.card.bad{border-color:rgba(220,38,38,.35);background:rgba(220,38,38,.06);}
+.pile{display:flex;flex-direction:column;gap:10px;}
+.toast{padding:12px 14px;border-radius:14px;font-size:18px;font-weight:800;}
+.toast.ok{background:rgba(22,163,74,.12);color:var(--ok);}
+.toast.bad{background:rgba(220,38,38,.12);color:var(--bad);}
+footer{padding:10px 18px 20px;color:var(--muted);font-size:14px;text-align:center;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="badge">互動練習 · 觸控友善</div>
+    <h1>活動二｜民族政策分類</h1>
+    <div class="sub">把不同政策/做法，分類到「平等／團結／共同繁榮」。</div>
+  </div>
+  <div class="row" style="align-items:center;">
+    <button class="btn" id="btnCheck">即時批改</button>
+    <button class="btn ghost" id="btnReset">重新開始</button>
+  </div>
+</header>
+
+<main>
+  <div class="panel">
+    <div class="row">
+      <div class="col">
+        <div class="toast" id="status">把左邊卡牌拖到右邊相應的分類框。</div>
+        <div class="small">提示：在互動電視可用手指拖動；電腦可用滑鼠拖放。</div>
+      </div>
+      <div class="col">
+        <div class="small"><span class="kbd">教學小技巧</span> 先讓學生「快速猜」再解釋原因；批改後請學生用一句話講出分類依據。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid cols2">
+    <div class="panel">
+      <h2 style="margin:0 0 10px;font-size:24px;">卡牌（拖到分類框）</h2>
+      <div class="pile" id="pile"></div>
+      <hr/>
+      <div class="small">資料來源：課題〈當代國情概略〉（你提供的PPT）</div>
+    </div>
+
+    <div class="panel">
+      <h2 style="margin:0 0 10px;font-size:24px;">分類框</h2>
+      <div class="grid cols2" id="zones"></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2 style="margin:0 0 8px;font-size:24px;">近三年新聞角（可作延伸討論）</h2>
+    <ul style="margin:6px 0 0 20px;font-size:18px;line-height:1.5;">
+      <li><b>『鑄牢中華民族共同體意識』相關論述受關注（連結：民族團結）</b>：近年多次強調共同體意識與團結，可讓學生對照課本『民族團結』概念。（2025）</li><li><b>『民族團結進步促進法（草案）』討論（連結：政策與法治）</b>：近年有相關草案與討論，可用作『政策—法律—價值』延伸。（2025）</li>
+    </ul>
+    <div class="small" style="margin-top:10px;">（教師可自行把相關連結貼到投影/Google Classroom。）</div>
+  </div>
+</main>
+
+<footer>© IMSC CS · Interactive App (app2_ethnic_policy)</footer>
+
+<script>
+
+function shuffle(arr){
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+function el(tag, attrs={}, children=[]){
+  const e=document.createElement(tag);
+  Object.entries(attrs).forEach(([k,v])=>{
+    if(k==="class") e.className=v;
+    else if(k==="html") e.innerHTML=v;
+    else e.setAttribute(k,v);
+  });
+  (Array.isArray(children)?children:[children]).forEach(c=>{
+    if(c===null||c===undefined) return;
+    if(typeof c==="string") e.appendChild(document.createTextNode(c));
+    else e.appendChild(c);
+  });
+  return e;
+}
+function saveState(key, value){ localStorage.setItem(key, JSON.stringify(value)); }
+function loadState(key, fallback){
+  try{ const v=JSON.parse(localStorage.getItem(key)); return v??fallback; }catch(e){ return fallback; }
+}
+
+
+const APP_KEY = "app2_ethnic_policy_state_v1";
+const CATEGORIES = [{"id": "equal", "title": "民族平等", "desc": "各族依法享有同等權利、履行同等義務"}, {"id": "unity", "title": "民族團結", "desc": "反對分裂，維護國家統一；促進各族互信合作"}, {"id": "prosper", "title": "共同繁榮", "desc": "支持民族地區發展，推動共同富裕與繁榮"}];
+const CARDS = [{"id": "e1", "text": "廢除帶有歧視或侮辱少數民族的稱謂、地名等", "answerCatId": "equal", "explain": "保障尊重、反歧視。"}, {"id": "e2", "text": "少數民族依法選出全國人大代表；人口特少者亦至少有一名代表", "answerCatId": "equal", "explain": "保障政治權利與參與。"}, {"id": "e3", "text": "依法保障少數民族語言文字在行政司法、教育文化等領域使用", "answerCatId": "equal", "explain": "保障文化權利。"}, {"id": "e4", "text": "反對民族分裂，維護國家統一", "answerCatId": "unity", "explain": "民族團結核心。"}, {"id": "e5", "text": "在民族平等基礎上，促進民族間與民族內部團結合作", "answerCatId": "unity", "explain": "以團結促共同發展。"}, {"id": "e6", "text": "各民族人民齊心協力，共同促進國家發展", "answerCatId": "unity", "explain": "共同目標與合作。"}, {"id": "e7", "text": "推動西部大開發戰略，支持民族地區加快經濟社會發展", "answerCatId": "prosper", "explain": "發展支援。"}, {"id": "e8", "text": "實施興邊富民行動，推出政策措施支持民族地區", "answerCatId": "prosper", "explain": "促進民生與繁榮。"}];
+
+function render(){
+  const state = loadState(APP_KEY, {
+    placements: {}, // cardId -> catId
+    order: shuffle(CARDS.map(c=>c.id))
+  });
+  const pileEl = document.getElementById("pile");
+  const zonesEl = document.getElementById("zones");
+  pileEl.innerHTML = "";
+  zonesEl.innerHTML = "";
+
+  // zones
+  for(const cat of CATEGORIES){
+    const zone = el("div", {class:"dropzone", "data-catid":cat.id}, [
+      el("h3", {}, cat.title),
+      el("div", {class:"zonehint"}, cat.desc),
+      el("div", {class:"pile","data-zonepile":"1"}, [])
+    ]);
+    zonesEl.appendChild(zone);
+  }
+
+  // cards
+  const cardById = Object.fromEntries(CARDS.map(c=>[c.id,c]));
+  for(const cid of state.order){
+    const c = cardById[cid];
+    const card = el("div", {class:"card", draggable:"true", "data-cardid":c.id}, c.text);
+    card.addEventListener("dragstart", (ev)=>{ ev.dataTransfer.setData("text/plain", c.id); });
+    card.addEventListener("pointerdown", startPointerDrag);
+
+    const placed = state.placements[c.id] || null;
+    if(placed){
+      const selector = '[data-catid="' + placed + '"] [data-zonepile]';
+      const zonePile = zonesEl.querySelector(selector);
+      zonePile.appendChild(card);
+    } else {
+      pileEl.appendChild(card);
+    }
+  }
+
+  // drag/drop
+  const allowDrop = (ev)=>{ ev.preventDefault(); };
+  const onDropZone = (ev, catId)=>{
+    ev.preventDefault();
+    const cardId = ev.dataTransfer.getData("text/plain");
+    placeCard(cardId, catId);
+  };
+  const onDropPile = (ev)=>{
+    ev.preventDefault();
+    const cardId = ev.dataTransfer.getData("text/plain");
+    placeCard(cardId, null);
+  };
+
+  document.querySelectorAll(".dropzone").forEach(z=>{
+    z.addEventListener("dragover", allowDrop);
+    z.addEventListener("drop", (ev)=>onDropZone(ev, z.getAttribute("data-catid")));
+  });
+  pileEl.addEventListener("dragover", allowDrop);
+  pileEl.addEventListener("drop", onDropPile);
+}
+
+function placeCard(cardId, catId){
+  const state = loadState(APP_KEY, null) || {placements: {}, order: shuffle(CARDS.map(c=>c.id))};
+  if(catId) state.placements[cardId] = catId;
+  else delete state.placements[cardId];
+  saveState(APP_KEY, state);
+  render();
+}
+
+function checkAnswers(){
+  const state = loadState(APP_KEY, null) || {placements: {}};
+  let correct = 0;
+  const total = CARDS.length;
+  const cardMap = Object.fromEntries(CARDS.map(c=>[c.id,c]));
+  document.querySelectorAll(".card").forEach(cardEl=>{
+    const cid = cardEl.getAttribute("data-cardid");
+    const placed = state.placements[cid] || null;
+    const ans = cardMap[cid].answerCatId;
+    cardEl.classList.remove("ok","bad");
+    if(placed === ans) { cardEl.classList.add("ok"); correct++; }
+    else if(placed !== null) { cardEl.classList.add("bad"); }
+  });
+  const status = document.getElementById("status");
+  if(correct === total){
+    status.className = "toast ok";
+    status.textContent = "✅ 全對！" + correct + "/" + total + "。請用一句話說明你最有把握的一個分類原因。";
+  } else {
+    status.className = "toast bad";
+    status.textContent = "🟡 目前：" + correct + "/" + total + " 正確。紅色代表放錯；可再嘗試或請老師提示。";
+  }
+}
+
+function resetAll(){
+  localStorage.removeItem(APP_KEY);
+  const status = document.getElementById("status");
+  status.className = "toast";
+  status.textContent = "把左邊卡牌拖到右邊相應的分類框。";
+  render();
+}
+
+// Pointer drag (touch-friendly)
+let dragging = null;
+function startPointerDrag(ev){
+  dragging = ev.currentTarget;
+  dragging.setPointerCapture(ev.pointerId);
+  dragging.style.opacity = "0.75";
+}
+document.addEventListener("pointerup", (ev)=>{
+  if(!dragging) return;
+  dragging.style.opacity = "1";
+  const cardId = dragging.getAttribute("data-cardid");
+  const elAt = document.elementFromPoint(ev.clientX, ev.clientY);
+  const zone = elAt && elAt.closest ? elAt.closest(".dropzone") : null;
+  if(zone){
+    placeCard(cardId, zone.getAttribute("data-catid"));
+  } else {
+    const inPile = elAt && elAt.closest ? elAt.closest("#pile") : null;
+    if(inPile) placeCard(cardId, null);
+  }
+  dragging = null;
+});
+
+document.getElementById("btnCheck").addEventListener("click", checkAnswers);
+document.getElementById("btnReset").addEventListener("click", resetAll);
+
+render();
+</script>
+</body>
+</html>
